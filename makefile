@@ -1,6 +1,12 @@
 deps-install:
 	pip install -r requirements.txt
 
+venv-run:
+	source .venv/bin/activate
+
+run-migrations:
+	alembic upgrade head
+
 run:
 	uvicorn to_do_fastapi.main:app --reload
 
@@ -18,3 +24,6 @@ format:
 
 freeze:
 	pip freeze > requirements.txt
+
+up:
+	docker-compose up -d

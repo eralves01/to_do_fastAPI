@@ -1,6 +1,6 @@
 from fastapi import Depends, FastAPI
 
-from to_do_fastapi.common.security import get_current_user
+from to_do_fastapi.auth.security import get_current_user
 from to_do_fastapi.auth import routers as authRouter
 from to_do_fastapi.users import routers as userRouter
 

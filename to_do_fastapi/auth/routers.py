@@ -3,7 +3,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 
-from to_do_fastapi.common.security import create_access_token, verify_password
+from to_do_fastapi.auth.security import create_access_token, verify_password
+from to_do_fastapi.auth.services import create_token_for_user
 from to_do_fastapi.db.base import get_session
 from to_do_fastapi.auth.schemas import Token
 from to_do_fastapi.users.models import User
@@ -17,20 +18,12 @@ def login_for_access_token(
 ):
     user = session.scalar(select(User).where(User.email == form_data.username))
 
-    print(user)
-
     if not user:
         raise HTTPException(
             status_code=HTTPStatus.UNAUTHORIZED,
             detail='Incorrect email or password'
         )
     
-    if not verify_password(plain_password=form_data.password, hashed_password=user.password):
-        raise HTTPException(
-            status_code=HTTPStatus.UNAUTHORIZED,
-            detail='Incorrect email or password'
-        )
-    
-    access_token = create_access_token(data_payload={'sub': user.email})
+    access_token = create_token_for_user(user=user)
 
     return {'access_token': access_token, 'token_type': 'Bearer'}

@@ -3,7 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from to_do_fastapi.common.security import get_password_hash
+from to_do_fastapi.auth.security import get_password_hash
 from to_do_fastapi.users.interfaces import UserRepositoryProtocol
 from to_do_fastapi.users.models import User
 from to_do_fastapi.users.schemas import UserSchema
