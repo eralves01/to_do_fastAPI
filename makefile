@@ -1,5 +1,29 @@
-deps-install:
-	pip install -r requirements.txt
+VENV := .venv
+PYTHON := python3
+PIP := pip
+
+.PHONY: venv install
+
+venv-install:
+	sudo apt install python3.12-venv -y
+
+drop-venv:
+	rm -rf .venv
+
+venv:
+	$(PYTHON) -m venv $(VENV)
+
+open-venv:
+	. $(VENV)/bin/activate
+
+install-libs:
+	sudo apt update && \
+	pip install pytest
+
+install:
+	pip install --upgrade pip && pip install -r requirements.txt
+
+init-install: drop-venv venv open-venv install install-libs
 
 venv-run:
 	source .venv/bin/activate
